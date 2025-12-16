@@ -26,8 +26,5 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-
-        // Seed bus data (routes, buses, schedules)
-        $this->call(BusDataSeeder::class);
     }
 }
