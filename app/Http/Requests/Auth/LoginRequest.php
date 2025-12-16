@@ -49,6 +49,17 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Block login until email is verified
+        $user = Auth::user();
+        if (! $user?->hasVerifiedEmail()) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'Please verify your email before logging in.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
