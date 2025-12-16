@@ -57,9 +57,7 @@ class VerifyEmailController extends Controller
         $user->markEmailAsVerified();
         event(new Verified($user));
 
-        // Log the user in after verification for convenience
-        Auth::login($user);
-
-        return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
+        // Redirect to verification complete page (with auto-redirect to login)
+        return redirect()->route('verification.completed');
     }
 }

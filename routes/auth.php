@@ -58,3 +58,8 @@ Route::middleware('auth')->group(function () {
 Route::get('verify-email/{id}/{hash}', [VerifyEmailController::class, 'publicVerify'])
     ->middleware(['signed', 'throttle:6,1'])
     ->name('verification.verify');
+
+// Public verification completed page
+Route::get('email-verified', function () {
+    return view('auth.verification-complete');
+})->name('verification.completed');
