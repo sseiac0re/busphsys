@@ -15,10 +15,15 @@ class BusDataSeeder extends Seeder
      */
     public function run(): void
     {
-        // Skip seeding if data already exists
-        if (Route::count() > 0) {
-            $this->command->info('Routes already exist. Skipping seeder.');
-            return;
+        // Skip seeding if data already exists (only if table exists)
+        try {
+            if (Route::count() > 0) {
+                $this->command->info('Routes already exist. Skipping seeder.');
+                return;
+            }
+        } catch (\Exception $e) {
+            // Table doesn't exist yet, continue with seeding
+            $this->command->info('Routes table is empty. Proceeding with seeding...');
         }
 
         // Create Routes
